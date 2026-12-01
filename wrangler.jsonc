@@ -1,14 +1,17 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "cloudflare-demo00",
+  // Matches the live Worker name (Cloudflare used cloudflaredemo00 when importing from GitHub)
+  "name": "cloudflaredemo00",
   "main": "src/index.js",
   "compatibility_date": "2025-11-01",
   "assets": {
     "directory": "./public",
     "binding": "ASSETS"
   },
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
 
-  // 第 4 步再启用 KV 计数器（见 README）：
-  // "kv_namespaces": [{ "binding": "KV", "id": "<你的 KV namespace id>" }]
+  // KV counter: accessed in code via env.KV
+  "kv_namespaces": [
+    { "binding": "KV", "id": "6b6944304b56452693a34a72544aa87a" }
+  ]
 }
