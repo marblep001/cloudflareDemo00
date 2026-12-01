@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cloudflare Demo 00</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 640px; margin: 60px auto; padding: 0 20px; color: #222; }
+    h1 { color: #f38020; }
+    pre { background: #f5f5f5; padding: 16px; border-radius: 8px; overflow-x: auto; }
+    button { background: #f38020; color: #fff; border: 0; padding: 10px 18px; border-radius: 6px; cursor: pointer; font-size: 15px; }
+  </style>
+</head>
+<body>
+  <h1>☁️ Cloudflare Demo 00</h1>
+  <p>这个页面是静态资源，下面的数据来自 Worker 的 <code>/api/hello</code> 接口。</p>
+  <button id="btn">再请求一次</button>
+  <pre id="out">加载中...</pre>
+  <script>
+    async function load() {
+      const res = await fetch("/api/hello");
+      document.getElementById("out").textContent = JSON.stringify(await res.json(), null, 2);
+    }
+    document.getElementById("btn").onclick = load;
+    load();
+  </script>
+</body>
+</html>
